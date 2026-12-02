@@ -4,7 +4,7 @@ PDF question answering where every claim is backed by a verbatim quote checked a
 
 ## Status
 
-**Plan only. Nothing is built, benchmarked, or deployed.** See `VERBATIM_SPEC.md` is not in repo; spec v1.0 dated 1 Dec 2026 is kept by the owner.
+**Plan only. Nothing is built, benchmarked, or deployed.**
 
 | Area | State |
 |---|---|

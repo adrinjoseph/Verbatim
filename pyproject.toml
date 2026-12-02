@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]   # VERIFY: confirm hatchling choice (spec: proposal)
+build-backend = "hatchling.build"
+
+[project]
+name = "verbatim"
+version = "0.1.0"
+description = "PDF question answering with quote-verified citations and abstention."
+readme = "README.md"
+requires-python = ">=3.12"   # provisional (OPEN-4), pinned in Phase 0 ADR
+license = "MIT"              # UNVERIFIED: check hatchling metadata docs for license field form
+authors = [{ name = "Adrin Joseph K.J" }]
+dependencies = []            # pinned after Phase 0
+
+[project.optional-dependencies]
+dev = ["ruff", "pytest"]     # versions pinned by uv.lock
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]            # UNVERIFIED: table name, see Ruff configuration docs
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "unit: fast tests, no external services",
+  "integration: needs ParadeDB",
+  "security: isolation and adversarial tests",
+]
